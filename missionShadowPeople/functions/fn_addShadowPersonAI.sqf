@@ -41,7 +41,7 @@ private _fastPFH = [{
     private _projectedTime = _distance / jen_shadowPeople_desiredVelocity;
     private _timeStep = _projectedTime * diag_deltaTime;
     if (((_currentTarget direction _unit) < 90) && ((_currentTarget direction _unit) > 270) && (_distance < 15)) then {
-        _svtParams set [1, (getPosASL _currentTarget vectorAdd [0,0,10])]
+        _svtParams set [1, (getPosASL _currentTarget vectorAdd [0,0,8])]
     };
     _svtParams = _svtParams + [_lookAtDir, _lookAtDir, _lookAtUp, _lookAtUp, _timeStep];
     _unit setVelocityTransformation _svtParams;
