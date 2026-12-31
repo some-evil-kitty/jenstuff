@@ -27,20 +27,23 @@
 
 jen_shadowPeople_searchRadius = 100;
 jen_shadowPeople_side = east;
-jen_shadowPeople_class = "B_Soldier_VR_F"; //pretty sure this is right
-jen_shadowpeople_painPerHit = 0.34;
+jen_shadowPeople_class = "O_Soldier_VR_F"; //pretty sure this is right
+jen_shadowPeople_painPerHit = 0.34;
 jen_shadowPeople_resurrect = true;
-jen_shadowPeople_desiredVelocity = 7;
-jen_shadowPeople_resurrectChance = 0.5;
+jen_shadowPeople_resurrectChance = 1;
+jen_shadowPeople_minResurrectTime = 5;
+jen_shadowPeople_maxResurrectTime = 30;
+jen_shadowPeople_desiredVelocity = 6.5;
 
 ["CAManBase", "Killed", {
     params ["_unit", "_killer", "_instigator", "_useEffects", "_shot", "_real"];
-    if (!jen_shadowPeople_resurrect && (random 1 > jen_shadowPeople_resurrectChance)) exitWith {};
+    if !jen_shadowPeople_resurrect exitWith {};
     [{
-        params ["_unit", "_killer"];
-        ["jen_shadowPeople_createShadowPerson", position _unit, _killer] call cba_fnc_targetEvent;
+        params ["_pos", "_killer"];
+        if (_pos distance _killer > 100) exitWith {}; 
+        ["jen_shadowPeople_createShadowPerson", [_pos], _killer] call cba_fnc_targetEvent;
         ["jen_shadowPeople_playSound", "jen_demonScream", _killer] call cba_fnc_targetEvent;
-    }, [_unit, _killer], random [jen_shadowPeople_minResurrectTime, jen_shadowPeople_maxResurrectTime/2, jen_shadowPeople_maxResurrectTime]] call CBA_fnc_waitAndExecute;
+    }, [position _unit, _killer], random [jen_shadowPeople_minResurrectTime, jen_shadowPeople_maxResurrectTime/2, jen_shadowPeople_maxResurrectTime]] call CBA_fnc_waitAndExecute;
 }] call CBA_fnc_addClassEventHandler;
 
 private _config = configFile >> "CfgVehicles" >> jen_shadowPeople_class;

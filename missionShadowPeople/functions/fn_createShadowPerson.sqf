@@ -1,12 +1,10 @@
 params ["_position"];
 
-private _newGroup = createGroup jen_shadowPeople_side;
-
 private _unit = createAgent [jen_shadowPeople_class, _position,[], 0, "NONE"];
 
-_unit switchmove "amovpercmstpsnonwnondnon";
+_unit disableAI "ALL";
 
-_unit setAnimSpeedCoef 0.001;
+_unit switchmove "amovpercmstpsnonwnondnon";
 
 _unit removeAllEventHandlers "HandleDamage";
 

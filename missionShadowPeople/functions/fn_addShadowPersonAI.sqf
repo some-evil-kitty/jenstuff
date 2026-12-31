@@ -22,10 +22,10 @@ private _slowPFH = [{
 		_unit setVariable ["jen_shadowPeople_currentTarget", _currentTarget];
 		["jen_shadowPeople_beingTargeted", [_currentTarget, _unit], _currentTarget] call cba_fnc_targetEvent;
 	};
-	_unit setVariable ["jen_shadowPeople_lastPosition", getPosASL _unit];
 }, 1, [_unit]] call cba_fnc_addPerFrameHandler;
 
 private _fastPFH = [{
+    if (isGamePaused) exitWith {};
 	params ["_args", "_handle"];
 	_args params ["_unit"];
 	if !(alive _unit) exitWith {
@@ -38,14 +38,14 @@ private _fastPFH = [{
 	private _lookAtDir = _lookAtDirAndUp#0;
 	private _lookAtUp = _lookAtDirAndUp#1;
 	private _distance = (_currentTarget distance _unit);
-	private _projectedTime = _distance / jen_shadowPeople_desiredVelocity;
+	private _projectedTime = jen_shadowPeople_desiredVelocity / _distance ;
 	private _timeStep = _projectedTime * diag_deltaTime;
-	if (((_currentTarget getDir _unit) < 90) && ((_currentTarget getDir _unit) > 270) && (_distance < 15)) then {
+	if ((((_currentTarget getDir _unit) < 90) && ((_currentTarget getDir _unit) > 270)) || (_distance > 15)) then {
 		_svtParams set [1, (getPosASL _currentTarget vectorAdd [0,0,10])]
 	};
 	_svtParams = _svtParams + [_lookAtDir, _lookAtDir, _lookAtUp, _lookAtUp, _timeStep];
 	_unit setVelocityTransformation _svtParams;
-	if (_unit distance _currentTarget < 1) exitWith {
+	if (_unit distance _currentTarget < 2) exitWith {
 		deleteVehicle _unit;
 		["jen_shadowPeople_hurtTarget", _currentTarget, _currentTarget] call cba_fnc_targetEvent;
 		_handle call CBA_fnc_removePerFrameHandler;

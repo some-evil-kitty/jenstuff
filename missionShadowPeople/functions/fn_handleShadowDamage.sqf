@@ -7,9 +7,10 @@ if (_context == 0) then {
     if (_health == 0) then {
         deleteVehicle _unit;
     } else {
-        _unit setVariable ["jen_shadowPeople_health", _health];
-        private _lastPos = _unit getVariable ["jen_shadowPeople_lastPosition", getPosASL _unit];
-        _unit setPosASL _lastPos;
+        private _currentTarget = _unit getVariable ["jen_shadowPeople_currentTarget", objNull];
+        private _distance = _unit distance _currentTarget;
+        private _newPos = _currentTarget modelToWorld [random [-5, 0, 5], -(_distance max 25), 15];
+        _unit setPosASL _newPos;
     };
     _unit setVariable ["jen_shadowPeople_damageDebounce", true];
     [{
