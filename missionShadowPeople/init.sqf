@@ -31,10 +31,11 @@ jen_shadowPeople_class = "B_Soldier_VR_F"; //pretty sure this is right
 jen_shadowpeople_painPerHit = 0.34;
 jen_shadowPeople_resurrect = true;
 jen_shadowPeople_desiredVelocity = 7;
+jen_shadowPeople_resurrectChance = 0.5;
 
 ["CAManBase", "Killed", {
     params ["_unit", "_killer", "_instigator", "_useEffects", "_shot", "_real"];
-    if !jen_shadowPeople_resurrect exitWith {};
+    if (!jen_shadowPeople_resurrect && (random 1 > jen_shadowPeople_resurrectChance)) exitWith {};
     [{
         params ["_unit", "_killer"];
         ["jen_shadowPeople_createShadowPerson", position _unit, _killer] call cba_fnc_targetEvent;
