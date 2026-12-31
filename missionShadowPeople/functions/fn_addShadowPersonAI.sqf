@@ -22,7 +22,6 @@ private _slowPFH = [{
         _unit setVariable ["jen_shadowPeople_currentTarget", _currentTarget];
         ["jen_shadowPeople_beingTargeted", [_currentTarget, _unit], _currentTarget] call cba_fnc_targetEvent;
     };
-    _unit doMove (position _currentTarget);
     _unit setVariable ["jen_shadowPeople_lastPosition", getPosASL _unit];
 }, 1, [_unit]] call cba_fnc_addPerFrameHandler;
 
@@ -34,11 +33,25 @@ private _fastPFH = [{
     };
     private _currentTarget = _unit getVariable ["jen_shadowPeople_currentTarget", objNull];
     if (!(alive _currentTarget)) exitWith {};
-    if (_unit distance _currentTarget < 2) exitWith {
+    private _svtParams = [getPosASL _unit, getPosASL _currentTarget, [0,0,0], [0,0,0]];
+    private _lookAtDirAndUp = [getPosASL _unit, getPosASL _currentTarget] call BIS_fnc_findLookAt;
+    private _lookAtDir = _lookAtDirAndUp#0;
+    private _lookAtUp = _lookAtDirAndUp#1;
+    private _distance = (_currentTarget distance _unit);
+    private _projectedTime = _distance / jen_shadowPeople_desiredVelocity;
+    private _timeStep = _projectedTime * diag_deltaTime;
+    if (((_currentTarget direction _unit) < 90) && ((_currentTarget direction _unit) > 270) && (_distance < 15)) then {
+        _svtParams set [1, (getPosASL _currentTarget vectorAdd [0,0,10])]
+    };
+    _svtParams = _svtParams + [_lookAtDir, _lookAtDir, _lookAtUp, _lookAtUp, _timeStep];
+    _unit setVelocityTransformation _svtParams;
+    if (_unit distance _currentTarget < 1) exitWith {
         deleteVehicle _unit;
         ["jen_shadowPeople_hurtTarget", _currentTarget, _currentTarget] call cba_fnc_targetEvent;
         _handle call CBA_fnc_removePerFrameHandler;
     };
-}, 0.05, [_unit]] call cba_fnc_addPerFrameHandler;
+}, 0, [_unit]] call cba_fnc_addPerFrameHandler;
 
-_unit setVariable ["jen_shadowPeople_AI_handles", [_slowPFH, _fastPFH]];
+_unit setVariable ["jen_shadowPeople_AI_handles", [_slowPFH, _fastPFH]]; setVelocityTransformation
+
+object setVelocityTransformation [fromPosASL, toPosASL, fromVelocity, toVelocity, fromVectorDir, toVectorDir, fromVectorUp, toVectorUp, interval, customCenter]

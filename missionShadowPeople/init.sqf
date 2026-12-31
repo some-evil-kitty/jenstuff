@@ -30,6 +30,7 @@ jen_shadowPeople_side = east;
 jen_shadowPeople_class = "B_Soldier_VR_F"; //pretty sure this is right
 jen_shadowpeople_painPerHit = 0.34;
 jen_shadowPeople_resurrect = true;
+jen_shadowPeople_desiredVelocity = 7;
 
 ["CAManBase", "Killed", {
     params ["_unit", "_killer", "_instigator", "_useEffects", "_shot", "_real"];
